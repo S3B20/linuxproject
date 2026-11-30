@@ -134,6 +134,8 @@ without deleting anything. Root cron drives both.
 | `scripts/backup-shared.sh`   | `0 2 * * *` | `/var/log/cloudbyte-backup.log`  |
 | `scripts/cleanup-backups.sh` | `0 3 * * 0` | `/var/log/cloudbyte-cleanup.log` |
 
+See ```sudo crontab -l``` to modify.
+
 ### Verification
 
 `verify-backup.sh` walks the backup directory, both scripts, and the
@@ -147,6 +149,52 @@ the VM with:
     bash /host/verify-backup.sh
 
 
+
+## Users and groups
+
+CloudByte runs with twelve staff across three teams: Engineering, Marketing, and Operations. Each team has its own group, and two Operations staff also sit in the `admins` group for sysadmin work. Every user has a standard home directory and a shell login.
+
+Below a full breakdown of the state of existing users.
+
+| Username | Full name | Group(s) | Department |
+|---|---|---|---|
+| alice | Alice Tan | engineering | Engineering |
+| bob | Bob Patel | engineering | Engineering |
+| carol | Carol O'Sullivan | engineering | Engineering |
+| dave | Dave Yamamoto | engineering | Engineering |
+| emma | Emma Kowalski | marketing | Marketing |
+| frank | Frank Nguyen | marketing | Marketing |
+| grace | Grace Okafor | marketing | Marketing |
+| henry | Henry Mendez | operations | Operations |
+| iris | Iris Brennan | operations | Operations |
+| jack | Jack Hossain | operations | Operations |
+| kate | Kate Reilly | operations, admins | Operations |
+| leo | Leo Costa | operations, admins | Operations |
+
+| Group | Members | Access |
+|---|---|---|
+| engineering | alice, bob, carol, dave | Read/write to `/shared/engineering` |
+| marketing | emma, frank, grace | Read/write to `/shared/marketing` |
+| operations | henry, iris, jack, kate, leo | Read/write to `/shared/operations` |
+| admins | kate, leo | Write to `/shared/company-docs` and `/logs/reports`; read dropbox submissions |
+
+Admins post to the company notice board and reports directories and triage the dropbox; team members write only to their own folder. Least-privilege as usual.
+
+
+## Scripts for OPS
+
+There are multiple scripts that exist to create new users, perform backups of the team folders and show system data. 
+
+Below a full breakdown existing scripts.
+
+| Name | Usage | 
+|---|---|
+| `backup-share.sh` | To backup the team folders, creates a tar | 
+| `clean-backups.sh` | Deletes backups older than 7 days, removes incomplete/corrupted and prints an error | 
+| `onboard-user.sh` | To onboard new users with a terminal mask or mass import via .csv file | 
+| `onboard-user_old.sh` | Simple onboard script that relies solely on user input. | 
+
+ 
 ### Vagrant notes
 | Command | ... |
 |---|---|
