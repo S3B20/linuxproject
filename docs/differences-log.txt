@@ -1,0 +1,40 @@
+CloudByte differences log: local VM vs EC2 deployment
+Author: Sebastian Stein
+Drafted: 2026-12-01
+
+1. DEFAULT USER
+
+Observation: The default login user on EC2 is ec2-user, with home directory
+/home/ec2-user. On the local VM the equivalent was vagrant (/home/vagrant) on
+Vagrant, or your Mac username on Lima.
+
+Implication: Every absolute path in the cron entries now begins /home/ec2-user/...
+instead of /vagrant/... or /host/.... Any script or scheduled job that hard-coded
+the old mount path has to be re-pathed for the host it runs on. The onboarded users
+(alice, bob, and the rest) are unaffected, because onboard-user.sh creates them
+independently of whoever the default login user happens to be.
+
+2. HOME DIRECTORY
+Each user has it's own home directory. Each got it's own at /home/USERNAME/. Without the VM,
+no Lima nor Vagrant the home folder of the default user changed to from /home/vagrant to 
+/home/ec2-user. 
+
+3. NO SHARED MOUNT
+
+To copy files to the deployment server ssh scp was used. Because the server no longer lives
+on our machine the fastest way to copy over files is via the scp command. Because of that 
+the scripts not be envoked from inside the deployment server but loaded onto and run on the server 
+itself.
+
+
+4. TIME ZONE
+
+The difference in timezone applies to the timestamp of the files too. All unsing UTC as the timezone.
+
+
+5. CRONIE DEFAULT STATE
+
+With cron being an after init install, not everything needed is already installed on the system.
+To speed up setup a setup-script can be used when creating the Amazon EC2 instance to install
+the needed packages before first login.
+
