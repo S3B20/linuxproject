@@ -194,7 +194,17 @@ Below a full breakdown existing scripts.
 | `onboard-user.sh` | To onboard new users with a terminal mask or mass import via .csv file | 
 | `onboard-user_old.sh` | Simple onboard script that relies solely on user input. | 
 
- 
+
+ ## Section 7: Log Analysis Tools
+
+Built two log-analysis scripts on the EC2 server. `log-generator.sh` fabricates a
+synthetic application log at `/logs/cloudbyte-app.log` with weighted severity
+levels spread across the day. `analyse-logs.sh` summarises it into a timestamped
+report under `/logs/reports/`: counts by severity, the busiest hour, and every
+CRITICAL entry, using a `sort | uniq -c | sort -rn` pipeline. Scheduled the
+analysis hourly via cron, and added `verify-logs.sh` to check the lot.
+
+
 ### Vagrant notes
 | Command | ... |
 |---|---|
