@@ -1,4 +1,10 @@
 #!/bin/bash
+# Disk usage: CloudByte Solutions disk usage watch
+# Author: Sebastian Stein
+# Created: 2026-11-27
+# Purpose: Returns the size used on disk for each department
+# Usage: sudo bash disk-usage-tracker.sh
+
 set -eo pipefail
 
 # --- Sudo guard -----------------------------------------------------------

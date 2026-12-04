@@ -2,9 +2,8 @@
 # backup-shared.sh: CloudByte Solutions /shared backup automation
 # Author: Sebastian Stein
 # Created: 2026-11-27
-# Purpose: Archive /shared (excluding /shared/backups itself) into a
-#          date-stamped .tar.gz under /shared/backups/.
-# Usage: sudo bash backup-shared.sh
+# Purpose: cleanup backups older than 7 days, can be tied into crond.
+# Usage: sudo bash cleanup-backups.sh
 
 set -eo pipefail
 
